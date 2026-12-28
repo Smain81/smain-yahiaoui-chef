@@ -195,8 +195,32 @@ img:hover{
     }
     /* Language visibility rules */
     [data-lang]{ display:none; }
-    html.lang-fr [data-lang="fr"]{ display:initial; }
-    html.lang-en [data-lang="en"]{ display:initial; }
+    html.lang-fr [data-lang="fr"]{ display:revert; }
+    html.lang-en [data-lang="en"]{ display:revert; }
+    /* CONSULTING */
+    section[id]{scroll-margin-top:70px}
+    .consulting .lead{margin-bottom:32px}
+    .offers{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+    .offer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+    .offer h3,.steps-title{font-family:'Playfair Display',serif;color:#8a6529;line-height:1.3}
+    .offer h3{font-size:1.35rem;margin-bottom:8px}
+    .offer-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.92rem}
+    .steps-title{text-align:center;font-size:1.6rem;margin:52px 0 20px}
+    .steps{max-width:1120px;margin:0 auto;padding-left:0;list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+    .steps li{counter-increment:step;border-top:2px solid var(--gold);padding-top:12px}
+    .steps strong,.steps span{display:block}
+    .steps strong::before{content:counter(step) ". "}
+    .consulting-cta{text-align:center;margin-top:36px}
+    .btn-strong{background:#8a6529;color:#fff;font-family:inherit;font-size:1rem}
+    .btn-strong:hover{background:#6f5020;color:#fff}
+    #contact-fr .grid-2,#contact-en .grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+    .form-note{margin-bottom:14px;font-size:.92rem}
+    .form-send{margin-top:14px}
+    .card-devis input,.card-devis textarea{font:inherit}
+    .chips input{width:auto}
+    .chips legend{margin-bottom:8px}
+    .btn:focus-visible,.card-devis input:focus-visible,.card-devis textarea:focus-visible{outline:3px solid #8a6529;outline-offset:2px}
+    @media(max-width:600px){section{padding:56px 6vw}}
     /*
       SEO metadata: description, keywords, and JSON-LD structured data to improve
       search visibility. These comments are here to remind us where the
@@ -263,8 +287,7 @@ img:hover{
     <!-- French navigation -->
     <nav data-lang="fr">
       <a href="#bio-fr">Biographie</a>
-      <a href="#services-fr">Services</a>
-      <a href="#evenementiel-fr">Événementiel</a>
+      <a href="#services-fr">Consulting</a>
       <a href="#vision-fr">Vision</a>
       <a href="#moments-fr">Moments</a>
       <a href="#productions-fr">Productions</a>
@@ -274,8 +297,7 @@ img:hover{
     <!-- English navigation -->
     <nav data-lang="en">
       <a href="#bio-en">Biography</a>
-      <a href="#services-en">Services</a>
-      <a href="#evenementiel-en">Events</a>
+      <a href="#services-en">Consulting</a>
       <a href="#vision-en">Vision</a>
       <a href="#moments-en">Highlights</a>
       <a href="#productions-en">Productions</a>
@@ -407,175 +429,95 @@ img:hover{
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services-fr" data-lang="fr">
-    <h2>Services</h2>
-    <div class="grid">
-      <div class="tile">
-        <!-- Corrected alt text and overlay: this first tile now reflects café and bakery concepts -->
-        <img src="images/services1.jpg" alt="Développement de concepts café et boulangerie" loading="lazy">
-        <div class="overlay">Concept café &amp; boulangerie</div>
-      </div>
-      <div class="tile">
-        <!-- Second tile now refers to training and coaching teams -->
-        <img src="images/services2.jpg" alt="Formation et coaching d'équipes culinaires" loading="lazy">
-        <div class="overlay">Formation &amp; coaching</div>
-      </div>
-      <div class="tile">
-        <!-- Third tile now emphasises international openings/support -->
-        <img src="images/services3.jpg" alt="Accompagnement à l’ouverture internationale" loading="lazy">
-        <div class="overlay">Ouverture internationale</div>
-      </div>
-      <div class="tile">
-        <!-- Fourth tile now highlights high‑end dessert creation and recipes -->
-        <img src="images/services4.jpg" alt="Création de desserts haut de gamme (recettes)" loading="lazy">
-        <div class="overlay">Desserts haut de gamme (Recette)</div>
-      </div>
-      <div class="tile">
-        <img src="images/services5.jpg" alt="Service événementiel : chef privé, shows culinaires, pop-up" loading="lazy">
-        <div class="overlay">Événementiel : Chef privé • Shows • Pop‑up</div>
-      </div>
+  <!-- CONSULTING (services + événementiel) -->
+  <section id="services-fr" class="consulting" data-lang="fr">
+    <h2>Consulting</h2>
+    <p class="lead">J’accompagne les boulangeries, pâtisseries, glaceries et coffee shops, de l’idée au savoir-faire, en France et à l’international.</p>
+    <div class="offers">
+      <article class="offer">
+        <h3>Audit et diagnostic</h3>
+        <p>Un regard extérieur sur votre activité, avec un rapport et des priorités claires.</p>
+        <p class="offer-detail">Concept, produits, flux, équipement et compétences</p>
+      </article>
+      <article class="offer">
+        <h3>Création de concept</h3>
+        <p>Un projet de café, de boulangerie ou de pâtisserie cohérent avant d’investir.</p>
+        <p class="offer-detail">Positionnement, gamme, expérience client et feuille de route d’ouverture</p>
+      </article>
+      <article class="offer">
+        <h3>Développement de produits</h3>
+        <p>Des recettes mises au point pour votre carte et transmises à votre équipe.</p>
+        <p class="offer-detail">Recettes, essais, fiches techniques et méthodes de fabrication</p>
+      </article>
+      <article class="offer">
+        <h3>Formation des équipes</h3>
+        <p>Un accompagnement pratique, au plus près de votre production.</p>
+        <p class="offer-detail">Démonstrations, gestes techniques, organisation et régularité</p>
+      </article>
+      <article class="offer">
+        <h3>Projets internationaux</h3>
+        <p>Un appui pour ouvrir ou développer votre établissement hors de France.</p>
+        <p class="offer-detail">Cadrage à distance, mission sur site et suivi après l’intervention</p>
+      </article>
+      <article class="offer">
+        <h3>Événementiel</h3>
+        <p>Une prestation sur mesure pour vos événements privés et professionnels.</p>
+        <p class="offer-detail">Chef privé, shows culinaires et pâtisserie éphémère</p>
+      </article>
     </div>
-    <p style="max-width:900px;margin:14px auto 0;text-align:center;color:#555">
-      <strong>Événementiel :</strong> prestations de <em>chef privé</em> pour mariages &amp; dîners exclusifs,
-      <em>shows culinaires</em> en public, et <em>pâtisserie éphémère</em> (salons, festivals, pop‑up).
-    </p>
+    <h3 class="steps-title">Comment se passe une mission</h3>
+    <ol class="steps">
+      <li><strong>Échange</strong><span>Vous me présentez votre projet, à distance.</span></li>
+      <li><strong>Proposition</strong><span>Nous fixons le contenu, la durée et les conditions.</span></li>
+      <li><strong>Mission</strong><span>Je travaille avec vous, à distance ou sur place.</span></li>
+      <li><strong>Suivi</strong><span>Nous faisons le point et ajustons si besoin.</span></li>
+    </ol>
+    <p class="consulting-cta"><a class="btn btn-strong" href="#contact-fr">Parler de votre projet</a></p>
   </section>
 
-  <section id="services-en" data-lang="en">
-    <h2>Services</h2>
-    <div class="grid">
-      <div class="tile">
-        <!-- First tile now reflects coffee shop and bakery concepts -->
-        <img src="images/services1.jpg" alt="Development of coffee shop & bakery concepts" loading="lazy">
-        <div class="overlay">Coffee shop &amp; bakery concepts</div>
-      </div>
-      <div class="tile">
-        <!-- Second tile emphasises team training and coaching -->
-        <img src="images/services2.jpg" alt="Team training and coaching" loading="lazy">
-        <div class="overlay">Training &amp; coaching</div>
-      </div>
-      <div class="tile">
-        <!-- Third tile highlights international opening support -->
-        <img src="images/services3.jpg" alt="International opening support" loading="lazy">
-        <div class="overlay">International openings</div>
-      </div>
-      <div class="tile">
-        <!-- Fourth tile now refers to high‑end dessert creation and recipes -->
-        <img src="images/services4.jpg" alt="High‑end dessert creation (recipes)" loading="lazy">
-        <div class="overlay">High‑end desserts (Recipes)</div>
-      </div>
-      <div class="tile">
-        <img src="images/services5.jpg" alt="Events service: private chef, culinary shows, pop-up" loading="lazy">
-        <div class="overlay">Events: Private chef • Shows • Pop‑up</div>
-      </div>
+  <section id="services-en" class="consulting" data-lang="en">
+    <h2>Consulting</h2>
+    <p class="lead">I support bakeries, pastry shops, ice cream shops and coffee shops, from first idea to skilled execution, in France and abroad.</p>
+    <div class="offers">
+      <article class="offer">
+        <h3>Audit and diagnosis</h3>
+        <p>An outside view of your business, with a report and clear priorities.</p>
+        <p class="offer-detail">Concept, products, workflow, equipment and skills</p>
+      </article>
+      <article class="offer">
+        <h3>Concept creation</h3>
+        <p>A coherent café, bakery or pastry project before you invest.</p>
+        <p class="offer-detail">Positioning, product range, customer experience and opening roadmap</p>
+      </article>
+      <article class="offer">
+        <h3>Product development</h3>
+        <p>Recipes developed for your menu and passed on to your team.</p>
+        <p class="offer-detail">Recipes, trials, technical sheets and production methods</p>
+      </article>
+      <article class="offer">
+        <h3>Team training</h3>
+        <p>Hands-on support, close to your daily production.</p>
+        <p class="offer-detail">Demonstrations, technical skills, organisation and consistency</p>
+      </article>
+      <article class="offer">
+        <h3>International projects</h3>
+        <p>Support to open or develop your business outside France.</p>
+        <p class="offer-detail">Remote planning, on-site work and follow-up</p>
+      </article>
+      <article class="offer">
+        <h3>Events</h3>
+        <p>A tailored service for your private and professional events.</p>
+        <p class="offer-detail">Private chef, culinary shows and pop-up pastry</p>
+      </article>
     </div>
-    <p style="max-width:900px;margin:14px auto 0;text-align:center;color:#555">
-      <strong>Events:</strong> private chef services for weddings &amp; exclusive dinners,
-      public culinary shows, and pop‑up pastry (trade shows, festivals, pop‑ups).
-    </p>
-  </section>
-
-  <!-- ÉVÉNEMENTIEL / EVENTS SECTION -->
-  <section id="evenementiel-fr" data-lang="fr">
-    <h2>Événementiel</h2>
-    <p class="lead" style="margin-bottom:10px">
-      Expérience sur‑mesure, organisation clé‑en‑main et exigence du détail pour vos événements privés et professionnels.
-    </p>
-    <div class="grid" style="margin-bottom:18px">
-      <div class="tile"><img src="images/services5.jpg" alt="Événementiel" loading="lazy"><div class="overlay">Chef privé • Shows • Pop‑up</div></div>
-    </div>
-    <div class="card-devis">
-      <h3>Demande de devis</h3>
-      <!--
-        Updated request form:
-        Instead of submitting via a mailto: link (which required a client-side email
-        application and could be blocked in some browsers), the form is now
-        configured for server‑side handling using Netlify Forms. When hosted on
-        Netlify, adding the `data-netlify="true"` attribute tells Netlify to
-        capture submissions and deliver them to the site owner via the Netlify
-        dashboard or email notifications. The hidden `form-name` field must
-        match the form name (id) so Netlify can identify it. A honeypot
-        (`data-netlify-honeypot="bot-field"`) field is also included to deter spambots.
-      -->
-      <form id="devis-form-fr" name="devis-form-fr" method="POST" data-netlify="true" action="/merci.html" data-netlify-honeypot="bot-field">
-        <!-- Netlify requires a hidden input with the form name -->
-        <input type="hidden" name="form-name" value="devis-form-fr">
-        <!-- Honeypot field to catch bots; hidden from users -->
-        <p style="display:none">
-          <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
-        </p>
-        <div class="grid-2">
-          <div><label>Nom &amp; Prénom</label><input type="text" name="nom" required></div>
-          <div><label>E‑mail</label><input type="email" name="email" required></div>
-          <div><label>Date souhaitée</label><input type="date" name="date"></div>
-          <div><label>Lieu (ville/pays)</label><input type="text" name="lieu"></div>
-          <div><label>Nombre de convives</label><input type="number" name="convives" min="1"></div>
-          <div><label>Budget indicatif (€)</label><input type="number" name="budget" min="0" step="50"></div>
-        </div>
-        <fieldset class="chips">
-          <legend>Type de prestation</legend>
-          <label><input type="checkbox" name="prestation" value="Chef privé"> Chef privé</label>
-          <label><input type="checkbox" name="prestation" value="Show culinaire"> Show culinaire</label>
-          <label><input type="checkbox" name="prestation" value="Pop-up / Éphémère"> Pop‑up / Éphémère</label>
-        </fieldset>
-        <label>Détails &amp; attentes</label>
-        <textarea name="message" rows="5" placeholder="Thème, contraintes, envies…"></textarea>
-        <div style="margin-top:10px">
-          <button class="btn" type="submit">Envoyer la demande</button>
-          <p style="margin-top:6px;color:#666">Ou écrivez‑moi : <a href="mailto:contact@smain-yahiaoui.com">contact@smain-yahiaoui.com</a></p>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <section id="evenementiel-en" data-lang="en">
-    <h2>Events</h2>
-    <p class="lead" style="margin-bottom:10px">
-      Tailor‑made experience, turnkey organisation and attention to detail for your private and professional events.
-    </p>
-    <div class="grid" style="margin-bottom:18px">
-      <div class="tile"><img src="images/services5.jpg" alt="Events" loading="lazy"><div class="overlay">Private chef • Shows • Pop‑up</div></div>
-    </div>
-    <div class="card-devis">
-      <h3>Request a quote</h3>
-      <!--
-        Updated request form (English version):
-        This form previously used a `mailto:` action which attempted to open the
-        user’s default email client. To ensure reliable submissions on a static
-        site, it now leverages Netlify Forms. The `data-netlify="true"` attribute
-        enables Netlify’s form handling; a hidden `form-name` field identifies
-        the form to Netlify, and a hidden honeypot field helps prevent spam.
-      -->
-      <form id="devis-form-en" name="devis-form-en" method="POST" data-netlify="true" action="/thank-you.html" data-netlify-honeypot="bot-field">
-        <!-- Hidden form name for Netlify -->
-        <input type="hidden" name="form-name" value="devis-form-en">
-        <!-- Hidden anti‑bot field; users should not see this -->
-        <p style="display:none">
-          <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
-        </p>
-        <div class="grid-2">
-          <div><label>Full name</label><input type="text" name="nom" required></div>
-          <div><label>Email</label><input type="email" name="email" required></div>
-          <div><label>Preferred date</label><input type="date" name="date"></div>
-          <div><label>Location (city/country)</label><input type="text" name="lieu"></div>
-          <div><label>Number of guests</label><input type="number" name="convives" min="1"></div>
-          <div><label>Indicative budget (€)</label><input type="number" name="budget" min="0" step="50"></div>
-        </div>
-        <fieldset class="chips">
-          <legend>Type of service</legend>
-          <label><input type="checkbox" name="prestation" value="Private chef"> Private chef</label>
-          <label><input type="checkbox" name="prestation" value="Cooking show"> Cooking show</label>
-          <label><input type="checkbox" name="prestation" value="Pop-up / Temporary"> Pop‑up / Temporary</label>
-        </fieldset>
-        <label>Details &amp; expectations</label>
-        <textarea name="message" rows="5" placeholder="Theme, constraints, desires…"></textarea>
-        <div style="margin-top:10px">
-          <button class="btn" type="submit">Send the request</button>
-          <p style="margin-top:6px;color:#666">Or write to me: <a href="mailto:contact@smain-yahiaoui.com">contact@smain-yahiaoui.com</a></p>
-        </div>
-      </form>
-    </div>
+    <h3 class="steps-title">How a project works</h3>
+    <ol class="steps">
+      <li><strong>Conversation</strong><span>You tell me about your project, remotely.</span></li>
+      <li><strong>Proposal</strong><span>We agree on the scope, duration and terms.</span></li>
+      <li><strong>Project</strong><span>I work with you, remotely or on site.</span></li>
+      <li><strong>Follow-up</strong><span>We review the results and adjust if needed.</span></li>
+    </ol>
+    <p class="consulting-cta"><a class="btn btn-strong" href="#contact-en">Discuss your project</a></p>
   </section>
 
   <!-- VISION SECTION -->
@@ -792,21 +734,31 @@ img:hover{
       <p>📸 Instagram : <a href="https://www.instagram.com/smain.yahiaoui/" target="_blank" rel="noopener">instagram.com/smain.yahiaoui</a></p>
     </div>
     <div class="card-devis">
-      <h3>Contact rapide</h3>
-      <form id="contact-form-fr" name="contact-form-fr" method="POST" data-netlify="true" action="/merci.html" data-netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact-form-fr">
-        <p style="display:none">
-          <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
-        </p>
+      <h3>Présentez-moi votre projet</h3>
+      <p class="form-note">Les champs marqués d’un * sont obligatoires.</p>
+      <form id="devis-form-fr" name="devis-form-fr" method="POST" data-netlify="true" action="/merci.html" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="devis-form-fr">
+        <p style="display:none"><label>Ne pas remplir ce champ <input name="bot-field"></label></p>
         <div class="grid-2">
-          <div><label>Nom</label><input type="text" name="nom" required></div>
-          <div><label>E‑mail</label><input type="email" name="email" required></div>
+          <div><label for="nom-fr">Nom et prénom *</label><input type="text" id="nom-fr" name="nom" autocomplete="name" required></div>
+          <div><label for="email-fr">E-mail *</label><input type="email" id="email-fr" name="email" autocomplete="email" required></div>
+          <div><label for="entreprise-fr">Entreprise ou établissement</label><input type="text" id="entreprise-fr" name="entreprise" autocomplete="organization"></div>
+          <div><label for="lieu-fr">Ville et pays *</label><input type="text" id="lieu-fr" name="lieu" required></div>
+          <div><label for="date-fr">Date ou échéance souhaitée</label><input type="text" id="date-fr" name="date"></div>
+          <div><label for="budget-fr">Budget indicatif (facultatif)</label><input type="text" id="budget-fr" name="budget"></div>
         </div>
-        <label>Message</label>
-        <textarea name="message" rows="5" required></textarea>
-        <div style="margin-top:10px">
-          <button class="btn" type="submit">Envoyer</button>
-        </div>
+        <fieldset class="chips">
+          <legend>Votre besoin</legend>
+          <label><input type="checkbox" name="prestation" value="Audit et diagnostic"> Audit et diagnostic</label>
+          <label><input type="checkbox" name="prestation" value="Création de concept"> Création de concept</label>
+          <label><input type="checkbox" name="prestation" value="Développement de produits"> Développement de produits</label>
+          <label><input type="checkbox" name="prestation" value="Formation des équipes"> Formation des équipes</label>
+          <label><input type="checkbox" name="prestation" value="Projets internationaux"> Projets internationaux</label>
+          <label><input type="checkbox" name="prestation" value="Événementiel"> Événementiel</label>
+        </fieldset>
+        <label for="message-fr">Votre projet *</label>
+        <textarea id="message-fr" name="message" rows="6" placeholder="Votre activité, vos objectifs, votre équipe, vos contraintes…" required></textarea>
+        <p class="form-send"><button class="btn btn-strong" type="submit">Envoyer ma demande</button></p>
       </form>
     </div>
   </section>
@@ -818,21 +770,31 @@ img:hover{
       <p>📸 Instagram : <a href="https://www.instagram.com/smain.yahiaoui/" target="_blank" rel="noopener">instagram.com/smain.yahiaoui</a></p>
     </div>
     <div class="card-devis">
-      <h3>Quick Contact</h3>
-      <form id="contact-form-en" name="contact-form-en" method="POST" data-netlify="true" action="/thank-you.html" data-netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact-form-en">
-        <p style="display:none">
-          <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
-        </p>
+      <h3>Tell me about your project</h3>
+      <p class="form-note">Fields marked * are required.</p>
+      <form id="devis-form-en" name="devis-form-en" method="POST" data-netlify="true" action="/thank-you.html" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="devis-form-en">
+        <p style="display:none"><label>Leave this field empty <input name="bot-field"></label></p>
         <div class="grid-2">
-          <div><label>Name</label><input type="text" name="nom" required></div>
-          <div><label>Email</label><input type="email" name="email" required></div>
+          <div><label for="nom-en">Full name *</label><input type="text" id="nom-en" name="nom" autocomplete="name" required></div>
+          <div><label for="email-en">Email *</label><input type="email" id="email-en" name="email" autocomplete="email" required></div>
+          <div><label for="entreprise-en">Company or business</label><input type="text" id="entreprise-en" name="entreprise" autocomplete="organization"></div>
+          <div><label for="lieu-en">City and country *</label><input type="text" id="lieu-en" name="lieu" required></div>
+          <div><label for="date-en">Preferred date or deadline</label><input type="text" id="date-en" name="date"></div>
+          <div><label for="budget-en">Indicative budget (optional)</label><input type="text" id="budget-en" name="budget"></div>
         </div>
-        <label>Message</label>
-        <textarea name="message" rows="5" required></textarea>
-        <div style="margin-top:10px">
-          <button class="btn" type="submit">Send</button>
-        </div>
+        <fieldset class="chips">
+          <legend>What you need</legend>
+          <label><input type="checkbox" name="prestation" value="Audit and diagnosis"> Audit and diagnosis</label>
+          <label><input type="checkbox" name="prestation" value="Concept creation"> Concept creation</label>
+          <label><input type="checkbox" name="prestation" value="Product development"> Product development</label>
+          <label><input type="checkbox" name="prestation" value="Team training"> Team training</label>
+          <label><input type="checkbox" name="prestation" value="International projects"> International projects</label>
+          <label><input type="checkbox" name="prestation" value="Events"> Events</label>
+        </fieldset>
+        <label for="message-en">Your project *</label>
+        <textarea id="message-en" name="message" rows="6" placeholder="Your business, goals, team, constraints…" required></textarea>
+        <p class="form-send"><button class="btn btn-strong" type="submit">Send my request</button></p>
       </form>
     </div>
   </section>

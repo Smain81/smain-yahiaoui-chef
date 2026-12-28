@@ -82,6 +82,27 @@
     header .brand{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink)}
     nav a{margin:0 .7rem;color:var(--ink);font-weight:600}
     nav a:hover{color:var(--gold)}
+    .menu-toggle{display:none}
+    @media(max-width:1200px){
+      .js header{gap:12px;padding:10px 6vw}
+      .js header .brand{line-height:1.2}
+      .js .menu-toggle{display:flex;align-items:center;gap:10px;order:3;min-height:44px;padding:0 14px;border:2px solid #8a6529;border-radius:22px;background:#fff;color:#8a6529;font:inherit;font-weight:600;cursor:pointer}
+      .menu-icon,.menu-icon::before,.menu-icon::after{display:block;width:18px;height:2px;background:currentColor;transition:transform .2s}
+      .menu-icon{position:relative}
+      .menu-icon::before,.menu-icon::after{content:"";position:absolute;left:0}
+      .menu-icon::before{top:-6px}
+      .menu-icon::after{top:6px}
+      .menu-open .menu-icon{background:transparent}
+      .menu-open .menu-icon::before{transform:translateY(6px) rotate(45deg);background:#8a6529}
+      .menu-open .menu-icon::after{transform:translateY(-6px) rotate(-45deg);background:#8a6529}
+      .js header:not(.menu-open) nav[data-lang]{display:none}
+      .js header nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 70px);overflow:auto;background:#fff;border-bottom:2px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:6px 6vw 12px}
+      .js header nav a{display:block;margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+      .js header nav a:last-child{border-bottom:0}
+      .js .lang-select{min-height:44px;font-size:1rem}
+    }
+    @media(max-width:360px){.js header .brand{font-size:1.15rem}}
+    @media(prefers-reduced-motion:reduce){.menu-icon::before,.menu-icon::after{transition:none}}
     /* language selector */
     .lang-select{
       margin-left:auto;
@@ -280,8 +301,10 @@ img:hover{
 </head>
 <body>
 
+  <script>document.documentElement.classList.add('js');</script>
   <header>
     <div class="brand">Smaïn Yahiaoui</div>
+    <button class="menu-toggle" type="button" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
     <!-- French navigation -->
     <nav data-lang="fr">
       <a href="#bio-fr">Biographie</a>
@@ -820,6 +843,23 @@ img:hover{
         el.scrollIntoView({ behavior: 'smooth' });
       }
     });
+  });
+
+  // Mobile menu
+  const header = document.querySelector('header');
+  const menuButton = header.querySelector('.menu-toggle');
+  function setMenu(open) {
+    header.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', open);
+  }
+  menuButton.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('menu-open')) {
+      setMenu(false);
+      menuButton.focus();
+    }
   });
 
   // YouTube video: loaded only after the visitor asks for it

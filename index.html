@@ -152,6 +152,10 @@
     .contact{max-width:900px;margin:0 auto;text-align:center}
     .contact a{word-break:break-all}
     footer{background:#222;color:#fff;text-align:center;padding:22px;margin-top:40px}
+    .legal-link{margin-top:6px;font-size:.85rem}
+    .legal-link a{color:#ddd}
+    .form-privacy{margin-top:12px;font-size:.85rem}
+    .form-privacy a{color:#8a6529}
     /* ---- Articles visuels ---- */
     .article-grid{
       display:grid;
@@ -759,6 +763,7 @@ img:hover{
         <label for="message-fr">Votre projet *</label>
         <textarea id="message-fr" name="message" rows="6" placeholder="Votre activité, vos objectifs, votre équipe, vos contraintes…" required></textarea>
         <p class="form-send"><button class="btn btn-strong" type="submit">Envoyer ma demande</button></p>
+        <p class="form-privacy">Vos informations servent uniquement à répondre à votre demande. <a href="/mentions-legales.html">En savoir plus</a></p>
       </form>
     </div>
   </section>
@@ -795,6 +800,7 @@ img:hover{
         <label for="message-en">Your project *</label>
         <textarea id="message-en" name="message" rows="6" placeholder="Your business, goals, team, constraints…" required></textarea>
         <p class="form-send"><button class="btn btn-strong" type="submit">Send my request</button></p>
+        <p class="form-privacy">Your information is used only to answer your request. <a href="/legal-notice.html">Learn more</a></p>
       </form>
     </div>
   </section>
@@ -803,6 +809,7 @@ img:hover{
   <p>
     © <span id="year"></span> Smaïn Yahiaoui – Chef Consultant • Tous droits réservés
   </p>
+  <p class="legal-link"><a data-lang="fr" href="/mentions-legales.html">Mentions légales et confidentialité</a><a data-lang="en" href="/legal-notice.html">Legal notice and privacy</a></p>
 </footer>
 
 <script>

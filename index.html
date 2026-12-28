@@ -333,7 +333,11 @@ img:hover{
 
   <!-- HERO VIDEO -->
   <section class="hero" aria-label="Accueil vidéo">
-    <img class="hero-photo" src="images/accueil.jpg" alt="" width="1440" height="1800">
+    <picture>
+      <source media="(max-width:600px)" srcset="images/web/accueil-mobile.webp" type="image/webp">
+      <source srcset="images/web/accueil.webp" type="image/webp">
+      <img class="hero-photo" src="images/accueil.jpg" alt="" width="1440" height="1800" fetchpriority="high">
+    </picture>
     <div class="content">
       <h1 data-lang="fr">Chef Consultant Pâtissier • Boulanger • Glacier</h1>
       <h1 data-lang="en">Consultant Pastry Chef • Baker • Ice Cream Maker</h1>
@@ -561,18 +565,18 @@ img:hover{
   <section id="moments-fr" data-lang="fr">
     <h2>Moments marquants</h2>
     <div class="grid">
-      <div class="tile"><img src="images/Café Louis Vuitton.jpg" alt="Café Louis Vuitton Tokyo" loading="lazy"><div class="overlay">Café Louis Vuitton – Tokyo</div></div>
-      <div class="tile"><img src="images/Concours Floride.jpg" alt="Concours Floride" loading="lazy"><div class="overlay">Concours – Floride</div></div>
-      <div class="tile"><img src="images/Guinness World Record.jpg" alt="Guinness World Record" loading="lazy"><div class="overlay">Guinness World Record – 121,88 m</div></div>
+      <div class="tile"><img src="images/web/cafe-louis-vuitton.webp" alt="Café Louis Vuitton Tokyo" loading="lazy"><div class="overlay">Café Louis Vuitton – Tokyo</div></div>
+      <div class="tile"><img src="images/web/concours-floride.webp" alt="Concours Floride" loading="lazy"><div class="overlay">Concours – Floride</div></div>
+      <div class="tile"><img src="images/web/guinness-world-record.webp" alt="Guinness World Record" loading="lazy"><div class="overlay">Guinness World Record – 121,88 m</div></div>
     </div>
   </section>
 
   <section id="moments-en" data-lang="en">
     <h2>Highlights</h2>
     <div class="grid">
-      <div class="tile"><img src="images/Café Louis Vuitton.jpg" alt="Café Louis Vuitton Tokyo" loading="lazy"><div class="overlay">Café Louis Vuitton – Tokyo</div></div>
-      <div class="tile"><img src="images/Concours Floride.jpg" alt="Competition Florida" loading="lazy"><div class="overlay">Competition – Florida</div></div>
-      <div class="tile"><img src="images/Guinness World Record.jpg" alt="Guinness World Record" loading="lazy"><div class="overlay">Guinness World Record – 121.88&nbsp;m</div></div>
+      <div class="tile"><img src="images/web/cafe-louis-vuitton.webp" alt="Café Louis Vuitton Tokyo" loading="lazy"><div class="overlay">Café Louis Vuitton – Tokyo</div></div>
+      <div class="tile"><img src="images/web/concours-floride.webp" alt="Competition Florida" loading="lazy"><div class="overlay">Competition – Florida</div></div>
+      <div class="tile"><img src="images/web/guinness-world-record.webp" alt="Guinness World Record" loading="lazy"><div class="overlay">Guinness World Record – 121.88&nbsp;m</div></div>
     </div>
   </section>
 
@@ -580,30 +584,30 @@ img:hover{
   <section id="productions-fr" data-lang="fr">
     <h2>Productions &amp; Réalisations</h2>
     <div class="grid">
-      <div class="tile"><img src="images/glace1.jpg" alt="Produit glacé" loading="lazy"></div>
-      <div class="tile"><img src="images/glace2.jpg" alt="Produit glacé" loading="lazy"></div>
-      <div class="tile"><img src="images/viennoiserie1.jpg" alt="Viennoiserie" loading="lazy"></div>
-      <div class="tile"><img src="images/viennoiserie2.jpg" alt="Viennoiserie" loading="lazy"></div>
-      <div class="tile"><img src="images/pain1.jpg" alt="Pain" loading="lazy"></div>
-      <div class="tile"><img src="images/pain2.jpg" alt="Pain" loading="lazy"></div>
-      <div class="tile"><img src="images/patisserie1.jpg" alt="Pâtisserie" loading="lazy"></div>
-      <div class="tile"><img src="images/patisserie2.jpg" alt="Pâtisserie" loading="lazy"></div>
-      <div class="tile"><img src="images/snacking1.jpg" alt="Snacking" loading="lazy"></div>
+      <div class="tile"><img src="images/web/glace1.webp" alt="Produit glacé" loading="lazy"></div>
+      <div class="tile"><img src="images/web/glace2.webp" alt="Produit glacé" loading="lazy"></div>
+      <div class="tile"><img src="images/web/viennoiserie1.webp" alt="Viennoiserie" loading="lazy"></div>
+      <div class="tile"><img src="images/web/viennoiserie2.webp" alt="Viennoiserie" loading="lazy"></div>
+      <div class="tile"><img src="images/web/pain1.webp" alt="Pain" loading="lazy"></div>
+      <div class="tile"><img src="images/web/pain2.webp" alt="Pain" loading="lazy"></div>
+      <div class="tile"><img src="images/web/patisserie1.webp" alt="Pâtisserie" loading="lazy"></div>
+      <div class="tile"><img src="images/web/patisserie2.webp" alt="Pâtisserie" loading="lazy"></div>
+      <div class="tile"><img src="images/web/snacking1.webp" alt="Snacking" loading="lazy"></div>
     </div>
   </section>
 
   <section id="productions-en" data-lang="en">
     <h2>Productions &amp; Creations</h2>
     <div class="grid">
-      <div class="tile"><img src="images/glace1.jpg" alt="Frozen product" loading="lazy"></div>
-      <div class="tile"><img src="images/glace2.jpg" alt="Frozen product" loading="lazy"></div>
-      <div class="tile"><img src="images/viennoiserie1.jpg" alt="Viennoiserie" loading="lazy"></div>
-      <div class="tile"><img src="images/viennoiserie2.jpg" alt="Viennoiserie" loading="lazy"></div>
-      <div class="tile"><img src="images/pain1.jpg" alt="Bread" loading="lazy"></div>
-      <div class="tile"><img src="images/pain2.jpg" alt="Bread" loading="lazy"></div>
-      <div class="tile"><img src="images/patisserie1.jpg" alt="Pastry" loading="lazy"></div>
-      <div class="tile"><img src="images/patisserie2.jpg" alt="Pastry" loading="lazy"></div>
-      <div class="tile"><img src="images/snacking1.jpg" alt="Snacking" loading="lazy"></div>
+      <div class="tile"><img src="images/web/glace1.webp" alt="Frozen product" loading="lazy"></div>
+      <div class="tile"><img src="images/web/glace2.webp" alt="Frozen product" loading="lazy"></div>
+      <div class="tile"><img src="images/web/viennoiserie1.webp" alt="Viennoiserie" loading="lazy"></div>
+      <div class="tile"><img src="images/web/viennoiserie2.webp" alt="Viennoiserie" loading="lazy"></div>
+      <div class="tile"><img src="images/web/pain1.webp" alt="Bread" loading="lazy"></div>
+      <div class="tile"><img src="images/web/pain2.webp" alt="Bread" loading="lazy"></div>
+      <div class="tile"><img src="images/web/patisserie1.webp" alt="Pastry" loading="lazy"></div>
+      <div class="tile"><img src="images/web/patisserie2.webp" alt="Pastry" loading="lazy"></div>
+      <div class="tile"><img src="images/web/snacking1.webp" alt="Snacking" loading="lazy"></div>
     </div>
   </section>
 
@@ -613,7 +617,7 @@ img:hover{
     <div class="article-grid">
       <!-- École Ducasse -->
       <a class="article-card" href="https://www.ecoleducasse.com/Nos-Alumni/smain-yahiaoui" target="_blank" rel="noopener">
-        <img src="images/Profil-alumni.jpg" class="article-thumb" alt="">
+        <img src="images/web/profil-alumni.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Profil Alumni – Smaïn Yahiaoui</div>
           <span class="article-source">École Ducasse</span>
@@ -621,7 +625,7 @@ img:hover{
       </a>
       <!-- La Dépêche – Record du fraisier (lien 1) -->
       <a class="article-card" href="https://www.ladepeche.fr/2025/04/20/110-metres-de-dessert-pour-un-record-mondial-ce-patissier-albigeois-veut-remettre-la-france-en-haut-du-fraisier-12645174.php" target="_blank" rel="noopener">
-<img src="images/110-fraisier.jpg" class="article-thumb" alt="">
+<img src="images/web/110-fraisier.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">110 m de dessert pour un record mondial</div>
           <span class="article-source">La&nbsp;Dépêche</span>
@@ -629,7 +633,7 @@ img:hover{
       </a>
       <!-- La Dépêche – Record du fraisier (lien 2) -->
       <a class="article-card" href="https://www.ladepeche.fr/2025/04/24/le-fraisier-je-maitrise-un-patissier-albigeois-brille-dans-un-record-du-monde-made-in-france-12655358.php" target="_blank" rel="noopener">
-<img src="images/fraisier-je-maitrise.jpg" class="article-thumb" alt="">
+<img src="images/web/fraisier-je-maitrise.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">« Le fraisier, je maîtrise » – record made in France</div>
           <span class="article-source">La&nbsp;Dépêche</span>
@@ -637,7 +641,7 @@ img:hover{
       </a>
       <!-- La Dépêche – USA / parcours -->
       <a class="article-card" href="https://www.ladepeche.fr/2024/05/23/ici-on-na-pas-de-tabou-cet-ancien-patissier-de-cantepau-part-a-la-conquete-des-etats-unis-11969288.php" target="_blank" rel="noopener">
-<img src="images/De-cantepau.jpg" class="article-thumb" alt="">
+<img src="images/web/de-cantepau.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">De Cantepau à la conquête des États-Unis</div>
           <span class="article-source">La&nbsp;Dépêche</span>
@@ -645,7 +649,7 @@ img:hover{
       </a>
       <!-- TRT Français -->
       <a class="article-card" href="https://trt.global/fran%C3%A7ais/article/11245904" target="_blank" rel="noopener">
-<img src="images/Portrait-interview.jpg" class="article-thumb" alt="">
+<img src="images/web/portrait-interview.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Portrait / interview</div>
           <span class="article-source">TRT (français)</span>
@@ -653,7 +657,7 @@ img:hover{
       </a>
       <!-- Instagram – post Guinness -->
       <a class="article-card" href="https://www.instagram.com/p/DJJM7aVolyx/" target="_blank" rel="noopener">
-<img src="images/Guinness-post.jpg" class="article-thumb" alt="">
+<img src="images/web/guinness-post.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Guinness World Record – post</div>
           <span class="article-source">Instagram</span>
@@ -661,7 +665,7 @@ img:hover{
       </a>
       <!-- Instagram – reel interview -->
       <a class="article-card" href="https://www.instagram.com/reel/DI1cYb8Pomx/?igsh=cjhqbGx3Mmh2eXJp" target="_blank" rel="noopener">
-<img src="images/interview.jpg" class="article-thumb" alt="">
+<img src="images/web/interview.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Interview – reel</div>
           <span class="article-source">Instagram</span>
@@ -669,7 +673,7 @@ img:hover{
       </a>
       <!-- Magazine Grand Albigeois (PDF) -->
       <a class="article-card" href="https://www.grand-albigeois.fr/wp-content/uploads/2024/08/00-GA87.pdf" target="_blank" rel="noopener">
-<img src="images/Grand-albigeois.jpg" class="article-thumb" alt="">
+<img src="images/web/grand-albigeois.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Grand Albigeois – magazine (PDF)</div>
           <span class="article-source">Magazine</span>
@@ -683,7 +687,7 @@ img:hover{
     <div class="article-grid">
       <!-- École Ducasse -->
       <a class="article-card" href="https://www.ecoleducasse.com/Nos-Alumni/smain-yahiaoui" target="_blank" rel="noopener">
-<img src="images/Profil-alumni.jpg" class="article-thumb" alt="">
+<img src="images/web/profil-alumni.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Alumni profile – Smaïn Yahiaoui</div>
           <span class="article-source">École Ducasse</span>
@@ -691,7 +695,7 @@ img:hover{
       </a>
       <!-- La Dépêche – Record du fraisier (lien 1) -->
       <a class="article-card" href="https://www.ladepeche.fr/2025/04/20/110-metres-de-dessert-pour-un-record-mondial-ce-patissier-albigeois-veut-remettre-la-france-en-haut-du-fraisier-12645174.php" target="_blank" rel="noopener">
-<img src="images/110-fraisier.jpg" class="article-thumb" alt="">
+<img src="images/web/110-fraisier.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">110 m of dessert for a world record</div>
           <span class="article-source">La&nbsp;Dépêche</span>
@@ -699,7 +703,7 @@ img:hover{
       </a>
       <!-- La Dépêche – Record du fraisier (lien 2) -->
       <a class="article-card" href="https://www.ladepeche.fr/2025/04/24/le-fraisier-je-maitrise-un-patissier-albigeois-brille-dans-un-record-du-monde-made-in-france-12655358.php" target="_blank" rel="noopener">
-<img src="images/fraisier-je-maitrise.jpg" class="article-thumb" alt="">
+<img src="images/web/fraisier-je-maitrise.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">"I master the fraisier" – record made in France</div>
           <span class="article-source">La&nbsp;Dépêche</span>
@@ -707,7 +711,7 @@ img:hover{
       </a>
       <!-- La Dépêche – USA / parcours -->
       <a class="article-card" href="https://www.ladepeche.fr/2024/05/23/ici-on-na-pas-de-tabou-cet-ancien-patissier-de-cantepau-part-a-la-conquete-des-etats-unis-11969288.php" target="_blank" rel="noopener">
-<img src="images/De-cantepau.jpg" class="article-thumb" alt="">
+<img src="images/web/de-cantepau.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">From Cantepau to the conquest of the United States</div>
           <span class="article-source">La&nbsp;Dépêche</span>
@@ -715,7 +719,7 @@ img:hover{
       </a>
       <!-- TRT Français -->
       <a class="article-card" href="https://trt.global/fran%C3%A7ais/article/11245904" target="_blank" rel="noopener">
-<img src="images/Portrait-interview.jpg" class="article-thumb" alt="">
+<img src="images/web/portrait-interview.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Portrait / interview</div>
           <span class="article-source">TRT (French)</span>
@@ -723,7 +727,7 @@ img:hover{
       </a>
       <!-- Instagram – post Guinness -->
       <a class="article-card" href="https://www.instagram.com/p/DJJM7aVolyx/" target="_blank" rel="noopener">
-<img src="images/Guinness-post.jpg" class="article-thumb" alt="">
+<img src="images/web/guinness-post.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Guinness World Record – post</div>
           <span class="article-source">Instagram</span>
@@ -731,7 +735,7 @@ img:hover{
       </a>
       <!-- Instagram – reel interview -->
       <a class="article-card" href="https://www.instagram.com/reel/DI1cYb8Pomx/?igsh=cjhqbGx3Mmh2eXJp" target="_blank" rel="noopener">
-<img src="images/interview.jpg" class="article-thumb" alt="">
+<img src="images/web/interview.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Interview – reel</div>
           <span class="article-source">Instagram</span>
@@ -739,7 +743,7 @@ img:hover{
       </a>
       <!-- Magazine Grand Albigeois (PDF) -->
       <a class="article-card" href="https://www.grand-albigeois.fr/wp-content/uploads/2024/08/00-GA87.pdf" target="_blank" rel="noopener">
-<img src="images/Grand-albigeois.jpg" class="article-thumb" alt="">
+<img src="images/web/grand-albigeois.webp" class="article-thumb" alt="" loading="lazy">
         <div class="article-meta">
           <div class="article-title">Grand Albigeois – magazine (PDF)</div>
           <span class="article-source">Magazine</span>

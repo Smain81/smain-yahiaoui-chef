@@ -96,27 +96,21 @@
     section{padding:80px 6vw}
     h2{font-family:'Playfair Display',serif;color:var(--gold);font-size:2.2rem;margin-bottom:18px;text-align:center}
     /* HERO */
-    .hero{position:relative;height:80vh;overflow:hidden}
-    .hero-video{
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:120vw;
-  height:67.5vw;
-  min-width:177.77vh;
-  min-height:100vh;
-  transform:translate(-50%,-50%);
-  z-index:0;
-  pointer-events:none;
-  filter:brightness(.55);
-}
-
-.hero .content{
-  position:relative;
-  z-index:2;
-}
-    .hero .content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 24px}
-    .hero h1{font-family:'Playfair Display',serif;font-size:3rem;margin-bottom:.5rem}
+    .hero{position:relative;min-height:80vh;display:flex;overflow:hidden}
+    .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+    .hero .btn-video{background:transparent;border:2px solid #fff;font:inherit;font-weight:700;padding:10px 20px}
+    .hero .btn-video:hover{background:#fff;color:#333}
+    .video-note{margin-top:14px;font-size:.85rem;max-width:520px}
+    .video-note a{color:#fff;text-decoration:underline}
+    .hero-player{position:absolute;inset:0;z-index:2;background:#000}
+    .hero-player[hidden]{display:none}
+    .hero-player iframe{width:100%;height:100%;border:0}
+    .video-close{position:absolute;top:14px;left:14px;z-index:1;border:0;border-radius:20px;padding:10px 18px;background:#fff;color:#333;font:inherit;font-weight:600;cursor:pointer}
+    .hero.playing .content{visibility:hidden}
+    .hero :focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .hero .content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:40px 24px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3rem);line-height:1.25;text-wrap:balance;margin-bottom:.5rem}
     .btn{display:inline-block;background:var(--gold);color:#fff;border:0;border-radius:28px;padding:12px 22px;font-weight:700;cursor:pointer;text-align:center}
     .btn:hover{background:var(--gold-dark)}
     /* CARDS / GRIDS */
@@ -316,21 +310,22 @@ img:hover{
 
   <!-- HERO VIDEO -->
   <section class="hero" aria-label="Accueil vidéo">
-    <iframe
-  class="hero-video"
-  src="https://www.youtube.com/embed/9yoV0VqR5xo?autoplay=1&mute=1&loop=1&playlist=9yoV0VqR5xo&controls=0&showinfo=0&modestbranding=1&playsinline=1&rel=0"
-  title="Vidéo Smaïn Yahiaoui"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+    <img class="hero-photo" src="images/accueil.jpg" alt="" width="1440" height="1800">
     <div class="content">
       <h1 data-lang="fr">Chef Consultant Pâtissier • Boulanger • Glacier</h1>
       <h1 data-lang="en">Consultant Pastry Chef • Baker • Ice Cream Maker</h1>
       <p data-lang="fr">Tradition française, exigence technique et vision internationale pour des projets d’exception.</p>
       <p data-lang="en">French tradition, technical excellence and international vision for exceptional projects.</p>
-      <a class="btn" data-lang="fr" href="#bio-fr">Découvrir mon parcours</a>
-      <a class="btn" data-lang="en" href="#bio-en">Discover my story</a>
+      <div class="hero-actions">
+        <a class="btn" data-lang="fr" href="#bio-fr">Découvrir mon parcours</a>
+        <a class="btn" data-lang="en" href="#bio-en">Discover my story</a>
+        <button class="btn btn-video" type="button"><span aria-hidden="true">▶</span> <span data-lang="fr">Voir la vidéo</span><span data-lang="en">Watch the video</span></button>
+      </div>
+      <p class="video-note" data-lang="fr">En lançant la vidéo, vous acceptez que YouTube reçoive votre adresse IP et dépose des cookies. <a href="/mentions-legales.html">En savoir plus</a></p>
+      <p class="video-note" data-lang="en">By playing the video, you agree that YouTube receives your IP address and sets cookies. <a href="/legal-notice.html">Learn more</a></p>
+    </div>
+    <div class="hero-player" hidden>
+      <button class="video-close" type="button"><span data-lang="fr">Fermer la vidéo</span><span data-lang="en">Close the video</span></button>
     </div>
   </section>
 
@@ -825,6 +820,29 @@ img:hover{
         el.scrollIntoView({ behavior: 'smooth' });
       }
     });
+  });
+
+  // YouTube video: loaded only after the visitor asks for it
+  const hero = document.querySelector('.hero');
+  const player = hero.querySelector('.hero-player');
+  const playButton = hero.querySelector('.btn-video');
+  const closeButton = hero.querySelector('.video-close');
+  playButton.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/9yoV0VqR5xo?autoplay=1&playsinline=1&rel=0';
+    frame.title = 'Smaïn Yahiaoui – YouTube';
+    frame.allow = 'autoplay; encrypted-media; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.append(frame);
+    player.hidden = false;
+    hero.classList.add('playing');
+    closeButton.focus();
+  });
+  closeButton.addEventListener('click', () => {
+    player.querySelector('iframe').remove();
+    player.hidden = true;
+    hero.classList.remove('playing');
+    playButton.focus();
   });
 
   // Language switcher

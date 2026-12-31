@@ -69,7 +69,6 @@
     .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
     .hero .btn-video,.hero .btn-outline{background:transparent;border:2px solid #fff;font:inherit;font-weight:700;padding:10px 20px}
     .hero .btn-video:hover,.hero .btn-outline:hover{background:#fff;color:#333}
-    .hero-trades{font-size:.95rem;font-weight:600;letter-spacing:.02em;text-wrap:balance}
     .hero-offer{max-width:620px;margin-top:16px;font-size:1.1rem}
     .hero-tagline{margin-top:16px;font-style:italic}
     .video-note{margin-top:14px;font-size:.85rem;max-width:520px}

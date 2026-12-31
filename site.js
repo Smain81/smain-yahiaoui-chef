@@ -29,26 +29,28 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// YouTube video: loaded only after the visitor asks for it
+// YouTube video: loaded only after the visitor asks for it (home pages only)
 const hero = document.querySelector('.hero');
-const player = hero.querySelector('.hero-player');
-const playButton = hero.querySelector('.btn-video');
-const closeButton = hero.querySelector('.video-close');
-playButton.addEventListener('click', () => {
-  const frame = document.createElement('iframe');
-  frame.src = 'https://www.youtube-nocookie.com/embed/9yoV0VqR5xo?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=9yoV0VqR5xo&playsinline=1&rel=0';
-  frame.tabIndex = -1;
-  frame.title = 'Smaïn Yahiaoui – YouTube';
-  frame.allow = 'autoplay; encrypted-media; fullscreen';
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  player.append(frame);
-  player.hidden = false;
-  hero.classList.add('playing');
-  closeButton.focus();
-});
-closeButton.addEventListener('click', () => {
-  player.querySelector('iframe').remove();
-  player.hidden = true;
-  hero.classList.remove('playing');
-  playButton.focus();
-});
+if (hero) {
+  const player = hero.querySelector('.hero-player');
+  const playButton = hero.querySelector('.btn-video');
+  const closeButton = hero.querySelector('.video-close');
+  playButton.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/9yoV0VqR5xo?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=9yoV0VqR5xo&playsinline=1&rel=0';
+    frame.tabIndex = -1;
+    frame.title = 'Smaïn Yahiaoui – YouTube';
+    frame.allow = 'autoplay; encrypted-media; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.append(frame);
+    player.hidden = false;
+    hero.classList.add('playing');
+    closeButton.focus();
+  });
+  closeButton.addEventListener('click', () => {
+    player.querySelector('iframe').remove();
+    player.hidden = true;
+    hero.classList.remove('playing');
+    playButton.focus();
+  });
+}

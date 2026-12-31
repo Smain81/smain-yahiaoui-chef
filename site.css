@@ -119,7 +119,7 @@
     .legal-link{margin-top:6px;font-size:.85rem}
     .legal-link a{color:#ddd}
     .form-privacy{margin-top:12px;font-size:.85rem}
-    .form-privacy a{color:var(--gold-text)}
+    .form-privacy a{color:var(--gold-text);text-decoration:underline}
     /* ---- Articles visuels ---- */
     .article-grid{
       display:grid;
@@ -181,10 +181,13 @@ img:hover{
     #contact-fr .grid-2,#contact-en .grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
     .form-note{margin-bottom:14px;font-size:.92rem}
     .form-send{margin-top:14px}
-    .card-devis input,.card-devis textarea{font:inherit}
+    .card-devis input,.card-devis textarea,.card-devis select{font:inherit}
+    .card-devis select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fafafa;color:var(--ink)}
+    .form-last{display:block;margin-top:12px}
+    .contact-info{max-width:620px;margin:14px auto 0}
     .chips input{width:auto}
     .chips legend{margin-bottom:8px}
-    .btn:focus-visible,.card-devis input:focus-visible,.card-devis textarea:focus-visible{outline:3px solid var(--gold-text);outline-offset:2px}
+    .btn:focus-visible,.card-devis input:focus-visible,.card-devis textarea:focus-visible,.card-devis select:focus-visible{outline:3px solid var(--gold-text);outline-offset:2px}
     @media(max-width:600px){section{padding:56px 6vw}}
     /* CONSULTING PAGE */
     main section{padding-top:56px;padding-bottom:56px}

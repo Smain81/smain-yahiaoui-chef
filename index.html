@@ -34,6 +34,7 @@
     "name": "Smaïn Yahiaoui",
     "jobTitle": "Chef pâtissier, boulanger, glacier et consultant international",
     "url": "https://smain-yahiaoui.com/",
+    "knowsLanguage": ["fr", "en"],
     "image": "https://smain-yahiaoui.com/images/partage.jpg",
     "sameAs": ["https://www.instagram.com/smain.yahiaoui", "https://www.linkedin.com/in/sma%C3%AFn-yahiaoui/"]
   }
@@ -298,8 +299,10 @@
     <h2>Contact</h2>
     <div class="contact">
       <p>📧 <a href="mailto:smain.y81@gmail.com">smain.y81@gmail.com</a></p>
+      <p>💬 WhatsApp&nbsp;: <a href="https://wa.me/33660121200" target="_blank" rel="noopener">+33&nbsp;6&nbsp;60&nbsp;12&nbsp;12&nbsp;00</a></p>
       <p>📸 Instagram : <a href="https://www.instagram.com/smain.yahiaoui/" target="_blank" rel="noopener">@smain.yahiaoui</a></p>
       <p>💼 LinkedIn : <a href="https://www.linkedin.com/in/sma%C3%AFn-yahiaoui/" target="_blank" rel="noopener">Smaïn Yahiaoui</a></p>
+      <p class="contact-info">Je vous réponds en français ou en anglais, en général sous deux jours ouvrés. Je suis à l’heure de Paris (UTC+1, UTC+2 en été).</p>
     </div>
     <div class="card-devis">
       <h3>Présentez-moi votre projet</h3>
@@ -326,8 +329,19 @@
         </fieldset>
         <label for="message-fr">Votre projet *</label>
         <textarea id="message-fr" name="message" rows="6" placeholder="Votre activité, vos objectifs, votre équipe, vos contraintes…" required></textarea>
+        <label class="form-last" for="source-fr">Comment m’avez-vous connu&nbsp;? (facultatif)</label>
+        <select id="source-fr" name="source">
+          <option value="">Choisir une réponse</option>
+          <option>Recherche en ligne (Google, ChatGPT…)</option>
+          <option>LinkedIn</option>
+          <option>Instagram</option>
+          <option>Article de presse</option>
+          <option>Salon ou rencontre</option>
+          <option>Recommandation</option>
+          <option>Autre</option>
+        </select>
         <p class="form-send"><button class="btn btn-strong" type="submit">Envoyer ma demande</button></p>
-        <p class="form-privacy">Vos informations servent uniquement à répondre à votre demande. <a href="/mentions-legales.html">En savoir plus</a></p>
+        <p class="form-privacy">Vos informations servent à répondre à votre demande. La dernière question m’aide seulement à savoir comment on me trouve. <a href="/mentions-legales.html">En savoir plus</a></p>
       </form>
     </div>
   </section>
@@ -341,7 +355,7 @@
 </footer>
 
 <script src="/site.js"></script>
-<a href="https://wa.me/+33660121200" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+<a href="https://wa.me/33660121200" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
   💬
 </a>
 </body>
